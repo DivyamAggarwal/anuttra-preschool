@@ -559,13 +559,74 @@ textarea {
     animation: none;
   }
 }
-/* .hero-video {
-  width: 80%;
-  height: 50%;
-  max-width: 520px;
-  border-radius: 18px;
-  box-shadow: 0 20px 40px rgba(0,0,0,.15);
-} */
+/* ===== Responsive Navbar ===== */
+
+.desktop-nav,
+.desktop-apply {
+  display: flex;
+}
+
+.hamburger {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  margin-left: 12px;
+}
+
+.hamburger span {
+  display: block;
+  width: 26px;
+  height: 3px;
+  background: #111;
+  margin: 5px 0;
+  transition: all 0.3s ease;
+  border-radius: 3px;
+}
+
+/* Mobile menu */
+.mobile-nav {
+  display: none;
+}
+
+/* ===== Mobile styles ===== */
+@media (max-width: 900px) {
+  .desktop-nav,
+  .desktop-apply {
+    display: none;
+  }
+
+  .hamburger {
+    display: block;
+  }
+
+  .mobile-nav {
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border-top: 1px solid #eee;
+    padding: 16px;
+    gap: 14px;
+  }
+
+  .mobile-nav a {
+    font-size: 16px;
+    font-weight: 600;
+    color: #111;
+    text-decoration: none;
+  }
+
+  .mobile-apply {
+    margin-top: 10px;
+    padding: 12px 16px;
+    background: var(--primary);
+    color: #fff;
+    text-align: center;
+    border-radius: 12px;
+    font-weight: 700;
+  }
+}
+
 /* ===== Gallery Page ===== */
 
 .gallery-page {
