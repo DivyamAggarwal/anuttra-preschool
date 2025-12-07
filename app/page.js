@@ -1,65 +1,113 @@
-import Image from "next/image";
-
+"use client";
+import WhyUs from "./components/Whyus";
+import ProgramsGrid from "./components/ProgramGrid";
+import ProgramTabs from "./components/ProgramTabs";
+import Link from "next/link";
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.js file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <>
+      <section className="hero">
+        <div className="container hero-grid">
+          <div>
+            <div className="eyebrow">Where Little Minds Shine</div>
+            <h1>
+              Anuttra Preschool:{" "}
+              <span style={{ color: "var(--primary)" }}>
+                Early learning rooted in love, care, play and discovery
+              </span>
+            </h1>
+            <p>
+              We offer a warm and nurturing environment with a play-based
+              learning approach that inspires curiosity and joyful discovery.
+              Our program focuses on early social skills, creativity, and
+              confidence—ensuring every child feels safe, valued, and excited to
+              learn each day.
+            </p>
+
+            <div style={{ marginTop: 20 }}>
+              <a
+                href="/enroll"
+                className="btn-apply"
+                style={{ background: "var(--primary)", color: "#fff" }}
+              >
+                Apply for Enrollment
+              </a>
+            </div>
+          </div>
+
+          <div>
+            <div className="card-image">
+              <img src="image.jpg" alt="Happy preschool class" />
+              <div
+                style={{
+                  position: "absolute",
+                  bottom: 16,
+                  left: 18,
+                  color: "#fff",
+                  fontWeight: 700,
+                }}
+              >
+                {/* Happy Preschool Class */}
+              </div>
+            </div>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      <WhyUs />
+      <section className="programs container" style={{ paddingTop: 20 }}>
+        <h2 style={{ textAlign: "center", fontSize: 32, marginBottom: 18 }}>
+          Our Educational Programs
+        </h2>
+        <ProgramsGrid />
+        {/* <ProgramTabs /> */}
+      </section>
+      {/* <video
+        src="i1.mp4"
+        autoPlay
+        muted
+        loop
+        playsInline
+        className="hero-video"
+        poster="/images/video-poster.jpg"
+      >
+        Your browser does not support the video tag.
+      </video> */}
+
+      <section className="enroll-hero">
+        <div className="container">
+          <h2 style={{ fontSize: 32, marginBottom: 8 }}>
+            Ready to Apply to Anuttra Preschool?
+          </h2>
+          {/* <p style={{ opacity: 0.9 }}>
+            Limited spaces available for the upcoming school year. Fill out the
+            inquiry form below to schedule a tour.
+          </p> */}
         </div>
-      </main>
-    </div>
+        <div className="apply-btn-wrap">
+          <Link href="/enroll" className="apply-btn">
+            <span>Apply for Enrollment</span>
+            <span className="arrow">→</span>
+          </Link>
+        </div>
+      </section>
+      {/* <div className="enroll-form-wrap container">
+        <form onSubmit={(e)=>{ e.preventDefault(); alert('Form submitted (demo)'); e.target.reset(); }}>
+          <div className="form-row">
+            <div className="field"><label>Parent/Guardian Name</label><input className="input" placeholder="Jane Doe" required/></div>
+            <div className="field"><label>Child's Name</label><input className="input" placeholder="Max Doe"/></div>
+          </div>
+          <div className="form-row">
+            <div className="field"><label>Email Address</label><input className="input" type="email" placeholder="jane@example.com"/></div>
+            <div className="field"><label>Phone Number</label><input className="input" placeholder="(555) 123-4567"/></div>
+          </div>
+          <div style={{marginTop:12}}>
+            <label>Questions or Comments?</label>
+            <textarea className="input" placeholder="Tell us about your child..."></textarea>
+          </div>
+          <div style={{marginTop:12}}><button className="btn-apply" style={{background:'var(--secondary)'}}>Submit Application Inquiry</button></div>
+        </form>
+      </div> */}
+    </>
   );
 }
